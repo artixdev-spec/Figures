@@ -17,5 +17,11 @@ internal fun rotatedTopLeft(x: Int, y: Int, width: Int, height: Int,
         Pair(x, y), Pair(x + width, y),
         Pair(x, y + height), Pair(x + width, y + height)
     ).map { (px, py) -> rotatePoint(px, py, direction, centerX, centerY) }
-    return Pair(corners.minOf { it.first }, corners.minOf { it.second })
+    var minX = corners[0].first
+    var minY = corners[0].second
+    for ((px, py) in corners) {
+        if (px < minX) minX = px
+        if (py < minY) minY = py
+    }
+    return Pair(minX, minY)
 }
