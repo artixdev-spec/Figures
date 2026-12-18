@@ -1,19 +1,42 @@
-// сочетание определения класса и конструктора одновременно объявляет переменные и задаёт их значения
-class Rect(var x: Int, var y: Int, val width: Int, val height: Int) : Movable, Figure(0) {
-    // TODO: реализовать интерфейс Transforming
-    var color: Int = -1 // при объявлении каждое поле нужно инициализировать
+class Rect(var x: Int, var y: Int, width: Int, height: Int) :
+    Figure(0), Movable, Transforming {
 
-    lateinit var name: String // значение на момент определения неизвестно (только для объектных типов)
-    // дополнительный конструктор вызывает основной
+    var width: Int = width
+        private set
+    var height: Int = height
+        private set
+
+    var color: Int = -1
+    lateinit var name: String
+
+    init {
+        require(width > 0 && height > 0) { "Размеры должны быть положительными" }
+    }
+
     constructor(rect: Rect) : this(rect.x, rect.y, rect.width, rect.height)
 
-    // нужно явно указывать, что вы переопределяете метод
     override fun move(dx: Int, dy: Int) {
-        x += dx; y += dy
+        x += dx
+        y += dy
     }
 
-    // для каждого класса area() определяется по-своему
-    override fun area(): Float {
-        return (width*height).toFloat() // требуется явное приведение к вещественному числу
+    override fun resize(zoom: Int) {
+        require(zoom > 0) { "Масштаб должен быть положительным" }
+        width *= zoom
+        height *= zoom
     }
+
+    override fun rotate(direction: RotateDirection, centerX: Int, centerY: Int) {
+        val (newX, newY) = rotatedTopLeft(x, y, width, height, direction, centerX, centerY)
+        x = newX
+        y = newY
+        val oldWidth = width
+        width = height
+        height = oldWidth
+    }
+
+    override fun area(): Float = width.toFloat() * height
+
+    override fun toString(): String =
+        "Rect(x=$x, y=$y, width=$width, height=$height)"
 }
