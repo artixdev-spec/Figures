@@ -28,7 +28,7 @@
 
 В IntelliJ IDEA откройте проект и запустите функцию `main()` в файле `src/Main.kt`.
 
-Или выполните из корня проекта с установленным Kotlin (1.4+) и JDK:
+Или выполните из корня проекта с установленным Kotlin (1.3+) и JDK:
 
 ```bash
 kotlinc src/*.kt -include-runtime -d figures.jar
